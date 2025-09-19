@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coba buka dulu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #4a4a4a;
+        }
+        .container {
+            max-width: 90%;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.5s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+        .message-box {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background-color: #ffe8f4;
+            color: #d83d8e;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .text-content {
+            margin-top: 1.5rem;
+        }
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d83d8e;
+        }
+        .sub-heading {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #7b4397;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+            }
+        }
+        
+        /* Gaya untuk animasi hati */
+        .heart {
+            position: absolute;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            transform: rotate(-45deg);
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+        .heart::after {
+            top: 0;
+            left: 50%;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(225deg); opacity: 0.5; }
+        }
+        
+        /* Gaya untuk animasi emotikon */
+        .emoji-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .kiss-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall-emoji linear infinite;
+        }
+        @keyframes fall-emoji {
+            0% { transform: translateY(-10vh); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Kontainer untuk pertanyaan, ditampilkan pertama kali -->
+    <div id="question-container" class="container">
+        <h1 class="main-heading mb-4">Apakah kamu istri aku?</h1>
+        <input type="text" id="answer-input" class="w-full p-3 rounded-lg border-2 border-gray-300 text-center text-lg focus:outline-none focus:border-rose-500" placeholder="Ketik 'Ya'">
+        <button id="submit-button" class="mt-4 px-6 py-3 bg-rose-500 text-white font-bold rounded-lg hover:bg-rose-600 transition-colors">Kirim</button>
+        <p id="error-message" class="mt-2 text-red-500 hidden">Jawaban salah. Coba lagi!</p>
+        <p id="wrong-answer-message" class="mt-2 text-red-500 hidden text-2xl font-bold">Apa we ah</p>
+    </div>
+
+    <!-- Kontainer utama halaman, disembunyikan awalnya -->
+    <div id="main-content" class="hidden">
+        <div class="emoji-rain" id="emoji-rain-container"></div>
+        <div class="container mt-8">
+            <h1 class="main-heading">Untukmu, Cantikku</h1>
+            <p class="sub-heading">Semangat kelasnya, nanti kalo udah kita mam malam</p>
+            
+            <img src="https://i.imgur.com/3QzNvUs.jpeg" alt="Gambar pasangan">
+            
+            <p class="mt-4 text-xl font-medium text-gray-700">aylopyuuuuu cantiku istli ku puul pul pul muah</p>
+            
+            <div class="text-content">
+                <h2 class="text-2xl font-bold mb-2 text-rose-500">Istriku Tersayang</h2>
+                <p class="text-xl font-medium text-gray-700">Aylopyu cantiku istrikuu pull pul puuul</p>
+            </div>
+        </div>
+
+        <!-- Elemen audio untuk musik latar -->
+        <audio id="background-music" loop autoplay>
+          <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        document.getElementById('submit-button').addEventListener('click', function() {
+            const answer = document.getElementById('answer-input').value.trim();
+            const errorMessage = document.getElementById('error-message');
+            const wrongAnswerMessage = document.getElementById('wrong-answer-message');
+            
+            if (answer.toLowerCase() === 'ya') {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                errorMessage.classList.add('hidden');
+                wrongAnswerMessage.classList.add('hidden');
+                
+                // Mulai animasi dan musik setelah jawaban benar
+                startEmojiRain();
+                
+                const music = document.getElementById('background-music');
+                music.play().catch(error => {
+                    console.log("Autoplay was prevented. Please interact with the page to play the music.");
+                });
+
+                // JavaScript untuk membuat animasi hati
+                function createHeart() {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                    heart.style.opacity = Math.random();
+                    heart.style.width = heart.style.height = Math.random() * 20 + 10 + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }
+                
+                setInterval(createHeart, 300);
+
+            } else {
+                errorMessage.classList.add('hidden');
+                wrongAnswerMessage.classList.remove('hidden');
+            }
+        });
+
+        // JavaScript untuk membuat hujan emoji ciuman di awal
+        function startEmojiRain() {
+            const container = document.getElementById('emoji-rain-container');
+            let count = 0;
+            const interval = setInterval(() => {
+                const emoji = document.createElement('div');
+                emoji.classList.add('kiss-emoji');
+                emoji.textContent = '😘';
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = Math.random() * 2 + 3 + 's';
+                container.appendChild(emoji);
+
+                // Hapus emoji yang sudah selesai
+                setTimeout(() => {
+                    emoji.remove();
+                }, 5000);
+
+                count++;
+                if (count > 50) { // Batasi jumlah emoji
+                    clearInterval(interval);
+                    // Hapus container setelah semua emoji hilang
+                    setTimeout(() => {
+                        container.remove();
+                    }, 5000);
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
+
